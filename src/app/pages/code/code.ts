@@ -275,6 +275,7 @@ export class Code implements OnInit, AfterViewInit{
   async runPythonCode(): Promise<void> {
     const pythonCode = this.editor.getValue();
     this.output = ''; // Clear previous output
+    this.ai_output = '';
 
     try {
       // Run the Python code using Pyodide
@@ -302,7 +303,7 @@ export class Code implements OnInit, AfterViewInit{
     try {
       const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', 
       {
-        model: 'openai/gpt-oss-20b:free',
+        model: 'openai/gpt-oss-20b',
         messages: [    
           // { role: "system", content: "You are a tutor for kids. Only reply with: \n1 short sentence explanation + program output. Do not write 'analysis', 'thought process', 'instructions', or anything extra." },
           { role: 'user', content: `Explain this code to a 7 year old in about 5 sentences:\n${code}` }

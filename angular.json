@@ -35,15 +35,19 @@
                 "output": "assets/monaco-editor/vs"
               },
               {
-                "glob": "**/*.ttf",
+                "glob": "codicon.ttf",
                 "input": "node_modules/monaco-editor/esm/vs/base/browser/ui/codicons/codicon",
-                "output": "assets/monaco-fonts/"
+                "output": "assets/monaco"
               }
+              
             ],
+            "loader": {
+              ".ttf": "file"
+            },
+
             "styles": [
               "src/styles.css",
-              "node_modules/monaco-editor/min/vs/editor/editor.main.css",
-              "node_modules/monaco-editor/esm/vs/base/browser/ui/codicons/codicon/codicon.css"
+              "node_modules/monaco-editor/min/vs/editor/editor.main.css"
             ]
           },
           "configurations": {
@@ -51,13 +55,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "2MB",
+                  "maximumError": "3MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
                 }
               ],
               "outputHashing": "all"
