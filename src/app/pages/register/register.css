@@ -1,0 +1,46 @@
+.register-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 2rem;
+  background: var(--bg-color);
+  animation: fadeIn 0.4s ease;
+}
+
+.profile-logo { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 0.75rem; }
+
+
+.profile-card-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  max-width: 700px;
+  width: 100%;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 1);
+  border: 4px dashed var(--primary-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 130px;
+  backdrop-filter: blur(4px);
+  font-family: inherit;
+}
+
+
+.profile-card:hover { background: rgba(255, 255, 255, 0.6); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.card-avatar { font-size: 2.5rem; }
+.card-name { font-weight: 600; font-size: 1.1rem; }
+.card-score { font-size: 0.9rem; opacity: 0.8; }

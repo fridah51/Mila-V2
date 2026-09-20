@@ -1,0 +1,83 @@
+.card .flippable {
+  /* perspective: 1000; */
+  transition: 0.5s;
+  transform-style: preserve-3d;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 
+    /* inner top highlight */
+    inset 0 1px 0 0 #f4f4f4,       
+    0 1px 0 0 #efefef,
+    0 2px 0 0 #ececec,
+    0 4px 0 0 #e0e0e0,
+    0 5px 0 0 #dedede,
+    0 6px 0 0 #dcdcdc,
+    0 7px 0 0 #cacaca,
+    0 7px 8px 0 #cecece,
+
+    /* new right-hand side layers */
+    1px 0 0 0 #efefef,
+    2px 0 0 0 #ececec,
+    4px 0 0 0 #e0e0e0,
+    5px 0 0 0 #dedede,
+    6px 0 0 0 #dcdcdc,
+    7px 0 0 0 #cacaca,
+    8px 0 8px 0 #cecece;
+    
+  /* top layers */
+  /* 0 -1px 0 0 #efefef,
+  0 -2px 0 0 #ececec,
+  0 -4px 0 0 #e0e0e0,
+  0 -5px 0 0 #dedede,
+  0 -6px 0 0 #dcdcdc,
+  0 -7px 0 0 #cacaca,
+  0 -8px 8px 0 #cecece, */
+
+  /* left-hand layers */
+  /* -1px 0 0 0 #efefef,
+  -2px 0 0 0 #ececec,
+  -4px 0 0 0 #e0e0e0,
+  -5px 0 0 0 #dedede,
+  -6px 0 0 0 #dcdcdc,
+  -7px 0 0 0 #cacaca,
+  -8px 0 8px 0 #cecece; */
+   
+}
+
+.card .flippable:hover{
+  transform: rotateY(180deg);
+}
+
+.flippable, .front, .back {
+  width: 100%;
+  height: 450px;
+  border-radius: 10px;
+}
+ 
+.front, .back {
+  display: flex;
+  justify-content: center;     
+  align-items: center;
+  /* flex-direction: column;  stack heading and text vertically */
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  color: black;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.spades .front {
+  /* background: #ffe9a7; */
+  background: white;
+}
+
+.spades .back {
+  /* background: #ffe9a7; */
+  background: white;
+
+}

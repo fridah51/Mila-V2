@@ -1,0 +1,62 @@
+<app-nav></app-nav>
+
+<section class="container-fluid p-3">
+
+    <div class="d-flex justify-content-between mt-4 mb-5">
+        <button class="btn secondary-btn text-end udog squishy-btn" [routerLink]="['/code', topic]">
+            <i class="bi bi-arrow-return-left"></i> Back
+        </button>
+
+        <h3 class="text-center udog fw-bold wobble" data-animation="leap">Quiz It!</h3>
+
+        <button class="btn secondary-btn text-end udog squishy-btn" [routerLink]="['/flash', topic]">
+            <i class="bi bi-arrow-return-right"></i> Cards
+        </button>
+    </div>
+    
+    <div class="row">
+
+        <div class="col-md-5 mx-auto mb-5">
+
+            <div class="card p-4 shadow2 std" style="height: 450px;">
+                <div>@if (!quizComplete){
+                    <h5 class="mt-5 mb-5">{{ questions[currentIndex]?.question }}</h5>
+
+                    <div *ngFor="let opt of questions[currentIndex]?.options; let i = index" class="">
+                        <span class="fs-5">{{getLetter(i)}}. </span>
+                        <button class="btn orange-btn mb-3" (click)="checkAnswer(opt)" [disabled]="selectedAnswer">
+                            {{ opt }}
+                        </button>
+                    </div>
+
+                    <div>@if (selectedAnswer){
+                        @if (isCorrect){
+                        <h6 class="green fw-bold">  ✔ Correct! </h6> }
+                        @if (!isCorrect){
+                        <h6 class="red fw-bold">  ✘ Try again! </h6> }
+                    }
+                    </div>
+
+                    <div>@if (showConfetti){
+                        <!-- You can load a confetti animation here -->
+                        <p>🎉🎉🎉</p>
+                    }
+                    </div>
+                }
+                </div>
+
+                <div>@if (quizComplete){
+                    <div class="d-flex justify-content-center align-items-center" style="height:400px;">
+                        <h3>✅ Topic Complete!</h3>
+                    </div>
+                }
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>   
+
+
+<app-footer></app-footer>

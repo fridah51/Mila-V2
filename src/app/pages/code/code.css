@@ -1,0 +1,14 @@
+.bg-code{
+    background-color: white;
+    border: 4px dashed var(--border-color);
+}
+.boxes {
+  background-image:  linear-gradient(#ffc107 2px, transparent 2px), linear-gradient(to right, #ffc107 2px, #ffe9a7 2px);
+  background-size: 40px 40px;
+}
+
+.ai-output-list {
+  list-style-type: none;
+  line-height: 1.6;
+  font-size: 22px;
+}

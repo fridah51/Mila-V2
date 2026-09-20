@@ -1,0 +1,6 @@
+.split-part {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity;
+
+}

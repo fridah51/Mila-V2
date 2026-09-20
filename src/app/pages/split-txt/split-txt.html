@@ -1,0 +1,43 @@
+<div>
+
+  @switch (tag) {
+  @case ('h1') {
+    <h1
+      [ngClass]="className"
+      #splitTextEl
+      [ngStyle]="{
+        textAlign: textAlign,
+        overflow: 'hidden',
+        display: 'inline-block'
+      }"
+    >
+      @for (part of splitText; track $index) {
+        <span class="split-part">{{ part }}</span>
+
+        @if (splitType === 'words') {
+        }
+      }
+    </h1>
+  }
+
+  @default {
+    <h4
+      [ngClass]="className"
+      #splitTextEl
+      [ngStyle]="{
+        textAlign: textAlign,
+        overflow: 'hidden',
+        display: 'inline-block'
+      }"
+    >
+      @for (part of splitText; track $index) {
+        <span class="split-part">{{ part }}</span>
+
+        @if (splitType === 'words') {
+        }
+      }
+    </h4>
+  }
+}
+
+</div>
