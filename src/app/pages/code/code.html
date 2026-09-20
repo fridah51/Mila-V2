@@ -23,7 +23,9 @@
                 <h6>{{ topic?.intro }}</h6>
 
                 <!-- select prompts for ai to explain -->
-                <select class="form-control mb-3" [(ngModel)]="selected_prompt" (change)="loadPrompts()"> Ask a question
+                <select class="form-control mb-3" [(ngModel)]="selected_prompt" (change)="loadPrompts()"> 
+                    <option value="" disabled> -- Ask a question -- </option>
+
                     @for (prompt of topic.prompts; track prompt) {
                     <option [ngValue]="prompt">{{prompt}} </option>}
                 </select>
@@ -44,8 +46,9 @@
                 
                 <div class="d-flex gap-3 mt-3 mb-3" role="group" aria-label="Basic mixed styles example">
                     <button (click)="runPythonCode()" class="btn orange-btn flex-fill">Run Code</button>
+
                     <button (click)="runPythonAi()" class="btn red-btn flex-fill">Explain</button>
-                    <!-- <button id="runButton" (click)="runPythonAi()" class="btn orange-btn udog">Run Code</button> -->
+
                 </div>
 
                 <div class="p-1">
@@ -59,7 +62,7 @@
         
         <div class="col-md-6 p-3">
             
-            <div class="shadow2 p-3 robot h-100 bg-code">
+            <div class="shadow2 p-3 robot h-100 bord2 bg-white">
                 <h4 class="mt-2 text-center">Output: </h4>
                 <h4 class="mb-3">{{ output }}</h4>
                 @for (point of ai_output; track $index){

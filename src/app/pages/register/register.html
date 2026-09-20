@@ -1,18 +1,12 @@
-<section class="std">
+<section class="std boxes">
 
 
 <div class="register-screen">
   <div class="profile-hero text-center">
-    <div class="profile-logo">
-      <svg viewBox="0 0 40 40" width="48" height="48" aria-hidden="true">
-        <circle cx="20" cy="20" r="20" fill="cyan" />
-        <text x="50%" y="57%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="18"
-          font-family="Lexend,sans-serif" font-weight="bold">EL</text>
-      </svg>
-      <h1 class="bungee">E-LEARNER</h1>
+      
       <div>
           <app-split-txt
-              text="Hello you! I'm Mila ."
+              text="Hello you! I'm Mila ..."
               tag="h1"
               class="bungee"
               [splitType]="'chars'"
@@ -25,7 +19,7 @@
             <app-split-txt
               text="Let's Learn Coding !"
               tag="h3"
-              class="robot"
+              class="robot text-black"
               [splitType]="'chars'"
               [delay]="120"
               [duration]="0.8"
@@ -33,13 +27,12 @@
               rootMargin="-150px">
             </app-split-txt>
         </div>
-    </div>
+
     
-    <h5 class="">Personalised learning for every student</h5>
   </div>
 
-  @if (existingProfiles().length) {
-    <h3 class="text-center">Welcome back!</h3>
+  <div> @if (existingProfiles().length) {
+    <h5 class="text-center">Welcome back!</h5>
 
     <div class="profile-card-area" aria-label="Existing student profiles">
       @for (p of existingProfiles(); track p.id) {
@@ -51,7 +44,7 @@
         </button>
       }
     </div>
-  }
+  }</div>
 
   <form class="carda" (ngSubmit)="register()" #f="ngForm">
     <h2>Create Your Profile</h2>

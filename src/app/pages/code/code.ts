@@ -155,7 +155,7 @@ export class Code implements OnInit, AfterViewInit{
   ai_output : string = '';
   topic: any;
   t_name:any;
-  selected_prompt:any;
+  selected_prompt:any = '';
   prompts = '';
 
 
@@ -175,6 +175,7 @@ export class Code implements OnInit, AfterViewInit{
   }
 
 
+  // run Ai with on change select of prompts 
   async loadPrompts(){
     this.ai_output = "";
     if (this.selected_prompt){
@@ -222,7 +223,6 @@ export class Code implements OnInit, AfterViewInit{
     }
     };
       this.loadMonacoEditor();
-
     }
 
   }
@@ -283,7 +283,7 @@ export class Code implements OnInit, AfterViewInit{
       if (result !== undefined && result !== null) {
         this.output = String(result);
       }
-      
+
       if (!this.output.trim()) {
         this.output = 'Code executed successfully!'; // Default message if no output
       }

@@ -1,3 +1,15 @@
+.fsb{
+  font-size: 800;
+}
+
+.boxes {
+  /* background-image:  linear-gradient(rgb(255, 222, 160) 2px, transparent 2px), linear-gradient(to right, rgb(255, 222, 160) 2px, #ffe9a7 2px); */
+  /* background-image:  linear-gradient(#ffc107 2px, transparent 2px), linear-gradient(to right, #ffc107 2px, #ffe9a7 2px); */
+  background-size: 40px 40px;
+  background-image:  linear-gradient(rgb(243, 240, 235) 2px, transparent 2px), linear-gradient(to right, rgb(252, 250, 247) 2px, #ffe9a7 2px);
+
+}
+
 .register-screen {
   min-height: 100vh;
   display: flex;
@@ -7,7 +19,6 @@
   gap: 2rem;
   width: 100%;
   padding: 2rem;
-  background: var(--bg-color);
   animation: fadeIn 0.4s ease;
 }
 
@@ -36,7 +47,6 @@
   transition: var(--transition);
   min-width: 130px;
   backdrop-filter: blur(4px);
-  font-family: inherit;
 }
 
 

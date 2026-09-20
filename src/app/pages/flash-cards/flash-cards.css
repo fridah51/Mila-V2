@@ -1,4 +1,4 @@
-.card .flippable {
+.flippable {
   /* perspective: 1000; */
   transition: 0.5s;
   transform-style: preserve-3d;
@@ -44,7 +44,7 @@
    
 }
 
-.card .flippable:hover{
+.flippable:hover{
   transform: rotateY(180deg);
 }
 

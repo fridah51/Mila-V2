@@ -7,7 +7,7 @@
             <i class="bi bi-arrow-return-left"></i> Back
         </button>
 
-        <h3 class="text-center udog fw-bold wobble" data-animation="leap"> Python flash cards</h3>
+        <h3 class="text-center udog fw-bold wobble" data-animation="leap"> Flash cards</h3>
 
         <button class="btn secondary-btn text-end udog squishy-btn" [routerLink]="['/quiz/'+ topic]">
             <i class="bi bi-arrow-return-right"></i> Quiz
@@ -16,17 +16,11 @@
 
     <div class="row">
         
-        <div class="col-12 col-md-5 card border-0 mx-auto mb-5">
+        <div class="col-12 col-md-5 mx-auto mb-5">
             <div class="d-flex justify-content-between mb-4">
-                <button class="btn red-btn udog" (click)="prevFlash()">
-                    <i class="bi bi-arrow-left-square fs-5"></i>
-                    
-                </button>
+                <button class="btn orange-btn udog" (click)="prevFlash()"> prev </button>
 
-                <button class="btn red-btn udog" (click)="nextFlash()">
-                    <i class="bi bi-arrow-right-square fs-5"></i>
-                    
-                </button>
+                <button class="btn red-btn udog" (click)="nextFlash()"> next </button>
             </div>
                 
             <div class="flippable spades text-center shadow2">
