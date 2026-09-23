@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
@@ -161,6 +161,7 @@ export class Code implements OnInit, AfterViewInit{
 
   private route = inject(ActivatedRoute)
   private platformId = inject(PLATFORM_ID)
+  private cdr = inject(ChangeDetectorRef)
   private api = inject(ApiS)
 
 
@@ -274,8 +275,8 @@ export class Code implements OnInit, AfterViewInit{
 
   async runPythonCode(): Promise<void> {
     const pythonCode = this.editor.getValue();
-    this.output = ''; // Clear previous output
-    this.ai_output = '';
+    // Clear previous output
+    // this.output = ''; 
 
     try {
       // Run the Python code using Pyodide
@@ -289,16 +290,17 @@ export class Code implements OnInit, AfterViewInit{
         this.output = 'Code executed successfully!'; // Default message if no output
       }
 
+      this.cdr.detectChanges();
     } catch (error:any) {
       this.output = `Error: ${error.message}`;
     }
+    this.cdr.detectChanges();
   }
 
 
 
   async runPythonAi() {
     const code = this.editor.getValue();
-    const prompt = this.topic.explanationPrompt(code);
 
     try {
       const response = await axios.post('https://openrouter.ai/api/v1/chat/completions', 
@@ -306,7 +308,7 @@ export class Code implements OnInit, AfterViewInit{
         model: 'openai/gpt-oss-20b',
         messages: [    
           // { role: "system", content: "You are a tutor for kids. Only reply with: \n1 short sentence explanation + program output. Do not write 'analysis', 'thought process', 'instructions', or anything extra." },
-          { role: 'user', content: `Explain this code to a 7 year old in about 5 sentences:\n${code}` }
+          { role: 'user', content: `Explain this code to a 7 year old in about 3 sentences:\n${code}` }
         ],
 
       }, 
@@ -322,9 +324,11 @@ export class Code implements OnInit, AfterViewInit{
       // Split by numbered points like "1. Something"
       const parts = raw.split(/\d+\.\s+/).filter(Boolean);
       this.ai_output = parts.map((p: string) => p.trim());
+      this.cdr.detectChanges();
     } catch (error) {
       this.ai_output = 'Error running code!';
       console.error(error);
+      this.cdr.detectChanges();
     }
   }
 
